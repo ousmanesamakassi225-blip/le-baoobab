@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Baobab - Restaurant Africain & Cuisine d'Afrique de l'Ouest</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-lg z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-gray-800 font-playfair">Le Baobab</h1>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-green-600 transition-colors duration-300">Accueil</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-green-600 transition-colors duration-300">À Propos</a>
+                    <a href="menu.html" class="nav-link text-gray-700 hover:text-green-600 transition-colors duration-300">Menu</a>
+                    <a href="#gallery" class="nav-link text-gray-700 hover:text-green-600 transition-colors duration-300">Galerie</a>
+                    <a href="reservation.html" class="nav-link text-gray-700 hover:text-green-600 transition-colors duration-300">Réservation</a>
+                    <a href="commande.html" class="nav-link text-gray-700 hover:text-green-600 transition-colors duration-300">Commande</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-green-600 transition-colors duration-300">Contact</a>
+                </div>
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-2xl text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-green-600">Accueil</a>
+                <a href="#about" class="block py-2 text-gray-700 hover:text-green-600">À Propos</a>
+                <a href="menu.html" class="block py-2 text-gray-700 hover:text-green-600">Menu</a>
+                <a href="#gallery" class="block py-2 text-gray-700 hover:text-green-600">Galerie</a>
+                <a href="reservation.html" class="block py-2 text-gray-700 hover:text-green-600">Réservation</a>
+                <a href="commande.html" class="block py-2 text-gray-700 hover:text-green-600">Commande</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-green-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-50"></div>
+        <div class="absolute inset-0" style="background-image: url('https://images.unsplash.com/photo-1543362906-acfc16c67564?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80'); background-size: cover; background-position: center; background-attachment: fixed;"></div>
+        <div class="relative z-10 text-center text-white px-4">
+            <div class="inline-flex items-center px-4 py-2 rounded-full bg-white bg-opacity-10 backdrop-filter backdrop-blur-md border border-white border-opacity-20 mb-6 animate-fade-in-up">
+                <span class="text-sm font-medium tracking-wide">Cuisine ivoirienne & Afrique de l'Ouest</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 font-playfair animate-fade-in-up">Le Baobab</h1>
+            <p class="text-xl md:text-2xl mb-8 font-light animate-fade-in-up animation-delay-200">Saveurs authentiques d'Afrique de l'Ouest</p>
+            <div class="space-x-4 animate-fade-in-up animation-delay-400">
+                <a href="#menu" class="btn-primary inline-flex items-center justify-center px-8 py-3">Découvrir le Menu</a>
+                <a href="reservation.html" class="btn-secondary inline-flex items-center justify-center px-8 py-3 border-white text-white">Réserver</a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-transparent">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h2 class="text-4xl font-bold text-gray-800 font-playfair">Notre Histoire</h2>
+                    <p class="text-gray-600 leading-relaxed">
+                        Le Baobab est bien plus qu'un restaurant. C'est un voyage culinaire au cœur de l'Afrique de l'Ouest, 
+                        où les saveurs authentiques de la Côte d'Ivoire et des pays voisins se rencontrent. 
+                        Notre chef, originaire d'Abidjan, perpétue les traditions culinaires familiales.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        Situé en plein cœur de la ville, notre établissement vous accueille dans une atmosphère chaleureuse 
+                        et colorée, parfaite pour découvrir la richesse de la cuisine africaine entre amis ou en famille.
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 pt-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600">50+</div>
+                            <div class="text-gray-600">Plats traditionnels</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600">100%</div>
+                            <div class="text-gray-600">Ingrédients africains</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600">15</div>
+                            <div class="text-gray-600">Pays représentés</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Restaurant intérieur" class="rounded-lg shadow-2xl">
+                    <div class="absolute -bottom-6 -left-6 bg-green-600 text-white p-6 rounded-lg shadow-xl">
+                        <div class="text-2xl font-bold">Ouvert</div>
+                        <div class="text-sm">Tous les jours</div>
+                        <div class="text-sm">11:00 - 23:00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-transparent">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 font-playfair mb-4">Notre Menu</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Découvrez nos spécialités de Côte d'Ivoire et d'Afrique de l'Ouest</p>
+            </div>
+            
+            <!-- Menu Categories -->
+            <div class="flex justify-center mb-8">
+                <div class="bg-white rounded-full shadow-lg p-1 inline-flex">
+                    <button class="menu-category-btn px-6 py-2 rounded-full bg-green-600 text-white" data-category="attieke">Attieké & Poissons</button>
+                    <button class="menu-category-btn px-6 py-2 rounded-full text-gray-700 hover:bg-gray-100" data-category="sauces">Sauces & Accompaniments</button>
+                    <button class="menu-category-btn px-6 py-2 rounded-full text-gray-700 hover:bg-gray-100" data-category="grills">Grillades</button>
+                    <button class="menu-category-btn px-6 py-2 rounded-full text-gray-700 hover:bg-gray-100" data-category="desserts">Desserts</button>
+                </div>
+            </div>
+
+            <!-- Menu Items -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="menu-items">
+                <!-- Menu items will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-transparent">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 font-playfair mb-4">Galerie</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Un aperçu de notre ambiance et de nos créations</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="col-span-2 row-span-2">
+                    <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Plat gastronomique" class="w-full h-full object-cover rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Restaurant intérieur" class="w-full h-64 object-cover rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" alt="Salle à manger" class="w-full h-64 object-cover rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="col-span-2">
+                    <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Cocktails" class="w-full h-64 object-cover rounded-lg shadow-lg hover:scale-105 transition-transform duration-300">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="py-20 bg-transparent">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 font-playfair mb-4">Commande & Livraison</h2>
+                    <p class="text-gray-600">Commandez vos plats préférés pour livraison ou à emporter</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-xl p-8">
+                    <form id="reservation-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2">Nom complet</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600" placeholder="Jean Dupont">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Email</label>
+                                <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600" placeholder="jean@exemple.com">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Téléphone</label>
+                                <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600" placeholder="06 12 34 56 78">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Date</label>
+                                <input type="date" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Heure</label>
+                                <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                                    <option value="">Sélectionner une heure</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="12:30">12:30</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="13:30">13:30</option>
+                                    <option value="19:00">19:00</option>
+                                    <option value="19:30">19:30</option>
+                                    <option value="20:00">20:00</option>
+                                    <option value="20:30">20:30</option>
+                                    <option value="21:00">21:00</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Nombre de personnes</label>
+                                <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600">
+                                    <option value="">Sélectionner</option>
+                                    <option value="1">1 personne</option>
+                                    <option value="2">2 personnes</option>
+                                    <option value="3">3 personnes</option>
+                                    <option value="4">4 personnes</option>
+                                    <option value="5">5 personnes</option>
+                                    <option value="6">6 personnes</option>
+                                    <option value="7">7 personnes</option>
+                                    <option value="8">8 personnes</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Demandes spéciales (optionnel)</label>
+                            <textarea class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-green-600" rows="3" placeholder="Allergies, célébrations, etc."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg transition-colors duration-300">
+                            Passer Commande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-transparent">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 font-playfair mb-4">Contact</h2>
+                <p class="text-gray-600">Nous sommes là pour répondre à vos questions</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marker-alt text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Adresse</h3>
+                    <p class="text-gray-600">123 Rue de la Gastronomie<br>75001 Paris, France</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-phone text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Téléphone</h3>
+                    <p class="text-gray-600">+33 1 23 45 67 89<br>Du mardi au dimanche</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-envelope text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Email</h3>
+                    <p class="text-gray-600">commande@lebaobab.fr<br>contact@lebaobab.fr</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 font-playfair">Le Baobab</h3>
+                    <p class="text-gray-400">Saveurs authentiques d'Afrique de l'Ouest au cœur de Paris.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Horaires</h4>
+                    <ul class="text-gray-400 space-y-2">
+                        <li>Mardi - Vendredi: 11:00 - 23:00</li>
+                        <li>Samedi - Dimanche: 10:00 - 23:00</li>
+                        <li>Lundi: Fermé</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Liens Utiles</h4>
+                    <ul class="text-gray-400 space-y-2">
+                        <li><a href="#menu" class="hover:text-green-600 transition-colors">Menu</a></li>
+                        <li><a href="#reservation" class="hover:text-green-600 transition-colors">Commande</a></li>
+                        <li><a href="#gallery" class="hover:text-green-600 transition-colors">Galerie</a></li>
+                        <li><a href="#contact" class="hover:text-green-600 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Suivez-nous</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-800 hover:bg-green-600 w-10 h-10 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-green-600 w-10 h-10 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-green-600 w-10 h-10 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 hover:bg-green-600 w-10 h-10 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Le Baobab. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

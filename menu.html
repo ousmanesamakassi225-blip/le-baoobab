@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Complet - Le Baobab</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="fixed w-full bg-white shadow-lg z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-gray-800 font-playfair">Le Baobab</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-green-600 transition-colors duration-300">Accueil</a>
+                    <a href="menu.html" class="nav-link text-gray-700 hover:text-green-600 transition-colors duration-300">Menu</a>
+                    <a href="commande.html" class="nav-link text-gray-700 hover:text-green-600 transition-colors duration-300">Commande</a>
+                    <a href="reservation.html" class="nav-link text-gray-700 hover:text-green-600 transition-colors duration-300">Réservation</a>
+                    <a href="index.html#contact" class="nav-link text-gray-700 hover:text-green-600 transition-colors duration-300">Contact</a>
+                </div>
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-2xl text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <div class="px-4 py-2 space-y-2">
+                <a href="index.html" class="block py-2 text-gray-700 hover:text-green-600">Accueil</a>
+                <a href="menu.html" class="block py-2 text-gray-700 hover:text-green-600">Menu</a>
+                <a href="commande.html" class="block py-2 text-gray-700 hover:text-green-600">Commande</a>
+                <a href="reservation.html" class="block py-2 text-gray-700 hover:text-green-600">Réservation</a>
+                <a href="index.html#contact" class="block py-2 text-gray-700 hover:text-green-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-28 pb-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-800 font-playfair mb-4">Menu Complet</h1>
+                <p class="text-gray-600 max-w-2xl mx-auto">Découvrez toutes nos spécialités de Côte d'Ivoire et d'Afrique de l'Ouest</p>
+            </div>
+
+            <!-- Filtres par catégorie -->
+            <div class="flex justify-center mb-10">
+                <div class="bg-white bg-opacity-80 backdrop-filter backdrop-blur-md rounded-full shadow-lg p-1 inline-flex">
+                    <button class="menu-filter-btn px-6 py-2 rounded-full bg-green-600 text-white" data-filter="all">Tous</button>
+                    <button class="menu-filter-btn px-6 py-2 rounded-full text-gray-700 hover:bg-gray-100" data-filter="attieke">Attieké & Poissons</button>
+                    <button class="menu-filter-btn px-6 py-2 rounded-full text-gray-700 hover:bg-gray-100" data-filter="sauces">Sauces & Accompagnements</button>
+                    <button class="menu-filter-btn px-6 py-2 rounded-full text-gray-700 hover:bg-gray-100" data-filter="grills">Grillades</button>
+                    <button class="menu-filter-btn px-6 py-2 rounded-full text-gray-700 hover:bg-gray-100" data-filter="desserts">Desserts & Boissons</button>
+                </div>
+            </div>
+
+            <!-- Grille des plats -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="menu-items-full">
+                <!-- Les plats seront chargés ici par JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Section CTA -->
+    <section class="py-16 bg-transparent">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-gray-800 font-playfair mb-4">Prêt à déguster ?</h2>
+            <p class="text-gray-600 mb-8">Réservez votre table ou commandez à emporter</p>
+            <div class="space-x-4">
+                <a href="reservation.html" class="btn-primary inline-flex items-center justify-center px-8 py-3">Réserver une table</a>
+                <a href="index.html#reservation" class="btn-secondary inline-flex items-center justify-center px-8 py-3">Commander</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Afficher tous les plats au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            displayAllMenuItems('all');
+            setupMenuFilters();
+        });
+
+        // Afficher tous les plats (toutes catégories)
+        function displayAllMenuItems(filter = 'all') {
+            const container = document.getElementById('menu-items-full');
+            if (!container) return;
+
+            let items = [];
+            for (const category in menuData) {
+                items = items.concat(menuData[category].map(item => ({...item, category})));
+            }
+
+            if (filter !== 'all') {
+                items = items.filter(item => item.category === filter);
+            }
+
+            container.innerHTML = items.map(item => `
+                <div class="menu-card fade-in" data-category="${item.category}" data-item-id="${item.id}">
+                    <div class="menu-card-image" style="background-image: url('${item.image}');">
+                        ${item.badge ? `<div class="menu-card-badge">${item.badge}</div>` : ''}
+                    </div>
+                    <div class="menu-card-content">
+                        <h3 class="menu-card-title">${item.name}</h3>
+                        <p class="menu-card-description">${item.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="menu-card-price">${item.price}</span>
+                            <button class="menu-add-btn text-green-600 hover:text-green-700 font-medium text-sm" onclick="addToCart(${item.id})">
+                                <i class="fas fa-plus-circle mr-1"></i>Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Animation d'apparition
+            setTimeout(() => {
+                document.querySelectorAll('.menu-card').forEach((card, index) => {
+                    setTimeout(() => {
+                        card.classList.add('visible');
+                    }, index * 80);
+                });
+            }, 100);
+        }
+
+        // Gérer les filtres
+        function setupMenuFilters() {
+            const filterBtns = document.querySelectorAll('.menu-filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Mettre à jour les boutons
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-green-600', 'text-white');
+                        b.classList.add('text-gray-700', 'hover:bg-gray-100');
+                    });
+                    btn.classList.add('bg-green-600', 'text-white');
+                    btn.classList.remove('text-gray-700', 'hover:bg-gray-100');
+
+                    // Filtrer les plats
+                    displayAllMenuItems(btn.dataset.filter);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
